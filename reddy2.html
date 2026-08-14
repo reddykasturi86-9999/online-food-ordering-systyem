@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Online Food Ordering System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background: #ff5722;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-size: 32px;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-btn,
+        .logout-btn {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            background: white;
+            color: #ff5722;
+        }
+
+        .logout-btn {
+            background: #333;
+            color: white;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #222;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff5722;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(
+                rgba(255, 224, 210, 0.9),
+                rgba(255, 224, 210, 0.9)
+            );
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero button {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* COMMON SECTION */
+        section {
+            padding: 50px 7%;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        /* SEARCH */
+        .search-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 60%;
+            max-width: 500px;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* FOOD CARDS */
+        .food-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .food-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .food-image {
+            font-size: 65px;
+            background: #fff0e8;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .food-card h3 {
+            margin: 15px 0 8px;
+        }
+
+        .food-card p {
+            color: #666;
+            min-height: 40px;
+        }
+
+        .price {
+            color: #ff5722;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        .add-btn {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #e64a19;
+        }
+
+        /* CART */
+        .cart-section {
+            background: white;
+        }
+
+        #cart {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .cart-item {
+            background: #f7f7f7;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 7px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity button {
+            background: #ff5722;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #total {
+            text-align: center;
+            margin: 25px;
+            font-size: 25px;
+            color: #ff5722;
+        }
+
+        .clear-btn {
+            display: block;
+            margin: auto;
+            background: #555;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* ORDER FORM */
+        .order-form {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .order-form input,
+        .order-form textarea,
+        .order-form select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .order-form textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .place-order {
+            width: 100%;
+            padding: 14px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        /* LOGIN POPUP */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .modal-content h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .modal-content button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: #ff5722;
+            color: white;
+            cursor: pointer;
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .switch {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .switch span {
+            color: #ff5722;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* MESSAGE */
+        #message {
+            max-width: 600px;
+            margin: 20px auto;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* MOBILE */
+        @media(max-width: 600px) {
+
+            header {
+                text-align: center;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 14px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .search-box input {
+                width: 90%;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div>
+        <h1>🍴 Foodie</h1>
+        <p>Online Food Ordering System</p>
+    </div>
+
+    <div class="user-area">
+
+        <span id="welcomeUser"></span>
+
+        <button class="login-btn"
+                id="loginButton"
+                onclick="openLogin()">
+            Login
+        </button>
+
+        <button class="logout-btn"
+                id="logoutButton"
+                onclick="logout()"
+                style="display:none;">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- NAVIGATION -->
+<nav>
+
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#cartSection">Cart 🛒</a>
+    <a href="#orderSection">Order</a>
+
+</nav>
+
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+    <h2>Delicious Food at Your Doorstep 🍔</h2>
+
+    <p>
+        Order your favorite food quickly and easily.
+    </p>
+
+    <button onclick="goToMenu()">
+        Order Now
+    </button>
+
+</section>
+
+
+<!-- MENU -->
+<section id="menu">
+
+    <h2>🍕 Our Menu</h2>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="🔎 Search food..."
+            onkeyup="searchFood()"
+        >
+
+    </div>
+
+    <div class="food-container" id="foodContainer">
+
+        <div class="food-card"
+             data-name="pizza">
+
+            <div class="food-image">🍕</div>
+
+            <h3>Cheese Pizza</h3>
+
+            <p>
+                Delicious cheese pizza with fresh toppings.
+            </p>
+
+            <div class="price">₹199</div>
+
+            <button class="add-btn"
+                    onclick="addToCart('Cheese Pizza',199)">
+                Add to Cart
+            </button>
+
+        </div>
+
+
+        <div class="food-card"
+             data-name="burger">
+
+            <div class="food-image">🍔</div>
+
+            <h3>Chicken Burger</h3>
+
+            <p>
+                Juicy chicken burger with fresh vegetables.
+            </p>
+
+            <div class="price">₹149</div>
+
+            <button class="add-btn"
+                    onclick="addToCart('Chicken Burger',149)">
+                Add to Cart
+            </button>
+
+        </div>
+
+
+        <div class="food-card"
+             data-name="pasta">
+
+            <div class="food-image">🍝</div>
+
+            <h3>Italian Pasta</h3>
+
+            <p>
+                Fresh pasta cooked with delicious sauce.
+            </p>
+
+            <div class="price">₹179</div>
+
+            <button class="add-btn"
+                    onclick="addToCart('Italian Pasta',179)">
+                Add to Cart
+            </button>
+
+        </div>
+
+
+        <div class="food-card"
+             data-name="biryani">
+
+            <div class="food-image">🍗</div>
+
+            <h3>Chicken Biryani</h3>
+
+            <p>
+                Traditional spicy chicken biryani.
+            </p>
+
+            <div class="price">₹249</div>
+
+            <button class="add-btn"
+                    onclick="addToCart('Chicken Biryani',249)">
+                Add to Cart
+            </button>
+
+        </div>
+
+
+        <div class="food-card"
+             data-name="sandwich">
+
+            <div class="food-image">🥪</div>
+
+            <h3>Veg Sandwich</h3>
+
+            <p>
+                Fresh vegetables with crispy bread.
+            </p>
+
+            <div class="price">₹99</div>
+
+            <button class="add-btn"
+                    onclick="addToCart('Veg Sandwich',99)">
+                Add to Cart
+            </button>
+
+        </div>
+
+
+        <div class="food-card"
+             data-name="ice cream">
+
+            <div class="food-image">🍨</div>
+
+            <h3>Ice Cream</h3>
+
+            <p>
+                Cold and delicious vanilla ice cream.
+            </p>
+
+            <div class="price">₹79</div>
+
+            <button class="add-btn"
+                    onclick="addToCart('Ice Cream',79)">
+                Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CART -->
+<section class="cart-section" id="cartSection">
+
+    <h2>🛒 My Cart</h2>
+
+    <div id="cart">
+
+        <p style="text-align:center;">
+            Your cart is empty.
+        </p>
+
+    </div>
+
+    <h3 id="total">
+        Total: ₹0
+    </h3>
+
+    <button class="clear-btn"
+            onclick="clearCart()">
+        Clear Cart
+    </button>
+
+</section>
+
+
+<!-- ORDER -->
+<section id="orderSection">
+
+    <h2>📦 Customer Details</h2>
+
+    <form class="order-form"
+          id="orderForm"
+          onsubmit="placeOrder(event)">
+
+        <input
+            type="text"
+            id="customerName"
+            placeholder="Enter your name"
+            required
+        >
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Enter phone number"
+            required
+        >
+
+        <textarea
+            id="address"
+            placeholder="Enter delivery address"
+            required>
+        </textarea>
+
+        <select id="payment" required>
+
+            <option value="">
+                Select Payment Method
+            </option>
+
+            <option value="Cash on Delivery">
+                Cash on Delivery
+            </option>
+
+            <option value="UPI">
+                UPI
+            </option>
+
+            <option value="Credit/Debit Card">
+                Credit/Debit Card
+            </option>
+
+        </select>
+
+        <button class="place-order"
+                type="submit">
+            Place Order
+        </button>
+
+    </form>
+
+    <div id="message"></div>
+
+</section>
+
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+
+    <div class="modal-content">
+
+        <span class="close"
+              onclick="closeLogin()">
+            ×
+        </span>
+
+        <h2 id="loginTitle">
+            🔐 Login
+        </h2>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+        >
+
+        <button onclick="login()">
+            Login
+        </button>
+
+        <div class="switch">
+            Don't have an account?
+            <span onclick="showRegister()">
+                Register
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 Foodie - Online Food Ordering System
+    </p>
+
+    <p>
+        Web Technology College Project
+    </p>
+
+</footer>
+
+
+<script>
+
+    /* =========================
+       VARIABLES
+    ========================= */
+
+    let cart = [];
+
+    let currentUser =
+        localStorage.getItem("foodieUser");
+
+
+    /* =========================
+       LOGIN MODAL
+    ========================= */
+
+    function openLogin() {
+
+        document.getElementById("loginModal")
+            .style.display = "block";
+
+    }
+
+
+    function closeLogin() {
+
+        document.getElementById("loginModal")
+            .style.display = "none";
+
+    }
+
+
+    /* =========================
+       LOGIN
+    ========================= */
+
+    function login() {
+
+        let username =
+            document.getElementById("username").value;
+
+        let password =
+            document.getElementById("password").value;
+
+
+        if (username === "" || password === "") {
+
+            alert("Please enter username and password.");
+
+            return;
+
+        }
+
+
+        let savedUser =
+            localStorage.getItem("registeredUser");
+
+
+        if (savedUser) {
+
+            let user =
+                JSON.parse(savedUser);
+
+
+            if (
+                username !== user.username ||
+                password !== user.password
+            ) {
+
+                alert("Invalid username or password.");
+
+                return;
+
+            }
+
+        }
+
+
+        currentUser = username;
+
+        localStorage.setItem(
+            "foodieUser",
+            username
+        );
+
+
+        closeLogin();
+
+        updateLoginStatus();
+
+        alert("Login successful! Welcome " + username);
+
+    }
+
+
+    /* =========================
+       REGISTER
+    ========================= */
+
+    function showRegister() {
+
+        document.getElementById("loginTitle")
+            .innerHTML = "📝 Register";
+
+        document.querySelector(
+            ".modal-content button"
+        ).innerHTML = "Register";
+
+        document.querySelector(
+            ".modal-content button"
+        ).onclick = register;
+
+        document.querySelector(".switch")
+            .innerHTML =
+            'Already have an account? ' +
+            '<span onclick="showLogin()">Login</span>';
+
+    }
+
+
+    function showLogin() {
+
+        document.getElementById("loginTitle")
+            .innerHTML = "🔐 Login";
+
+        document.querySelector(
+            ".modal-content button"
+        ).innerHTML = "Login";
+
+        document.querySelector(
+            ".modal-content button"
+        ).onclick = login;
+
+        document.querySelector(".switch")
+            .innerHTML =
+            'Don\'t have an account? ' +
+            '<span onclick="showRegister()">Register</span>';
+
+    }
+
+
+    function register() {
+
+        let username =
+            document.getElementById("username").value;
+
+        let password =
+            document.getElementById("password").value;
+
+
+        if (username === "" || password === "") {
+
+            alert("Please enter username and password.");
+
+            return;
+
+        }
+
+
+        let user = {
+
+            username: username,
+
+            password: password
+
+        };
+
+
+        localStorage.setItem(
+            "registeredUser",
+            JSON.stringify(user)
+        );
+
+
+        alert(
+            "Registration successful! " +
+            "Now you can login."
+        );
+
+
+        showLogin();
+
+    }
+
+
+    /* =========================
+       LOGOUT
+    ========================= */
+
+    function logout() {
+
+        localStorage.removeItem("foodieUser");
+
+        currentUser = null;
+
+        updateLoginStatus();
+
+        alert("You have been logged out.");
+
+    }
+
+
+    /* =========================
+       UPDATE LOGIN STATUS
+    ========================= */
+
+    function updateLoginStatus() {
+
+        let loginButton =
+            document.getElementById("loginButton");
+
+        let logoutButton =
+            document.getElementById("logoutButton");
+
+        let welcomeUser =
+            document.getElementById("welcomeUser");
+
+
+        if (currentUser) {
+
+            welcomeUser.innerHTML =
+                "👋 Hello, " + currentUser;
+
+            loginButton.style.display =
+                "none";
+
+            logoutButton.style.display =
+                "block";
+
+        } else {
+
+            welcomeUser.innerHTML = "";
+
+            loginButton.style.display =
+                "block";
+
+            logoutButton.style.display =
+                "none";
+
+        }
+
+    }
+
+
+    /* =========================
+       ADD TO CART
+    ========================= */
+
+    function addToCart(name, price) {
+
+        if (!currentUser) {
+
+            alert(
+                "Please login before adding food to cart."
+            );
+
+            openLogin();
+
+            return;
+
+        }
+
+
+        let existingItem =
+            cart.find(item => item.name === name);
+
+
+        if (existingItem) {
+
+            existingItem.quantity++;
+
+        } else {
+
+            cart.push({
+
+                name: name,
+
+                price: price,
+
+                quantity: 1
+
+            });
+
+        }
+
+
+        saveCart();
+
+        displayCart();
+
+    }
+
+
+    /* =========================
+       DISPLAY CART
+    ========================= */
+
+    function displayCart() {
+
+        let cartDiv =
+            document.getElementById("cart");
+
+        let totalDiv =
+            document.getElementById("total");
+
+
+        if (cart.length === 0) {
+
+            cartDiv.innerHTML =
+                "<p style='text-align:center;'>Your cart is empty.</p>";
+
+            totalDiv.innerHTML =
+                "Total: ₹0";
+
+            return;
+
+        }
+
+
+        cartDiv.innerHTML = "";
+
+        let total = 0;
+
+
+        cart.forEach((item, index) => {
+
+            let itemTotal =
+                item.price * item.quantity;
+
+            total += itemTotal;
+
+
+            cartDiv.innerHTML += `
+
+                <div class="cart-item">
+
+                    <div>
+
+                        <strong>
+                            ${item.name}
+                        </strong>
+
+                        <br>
+
+                        ₹${item.price} ×
+                        ${item.quantity}
+
+                    </div>
+
+
+                    <div class="quantity">
+
+                        <button
+                            onclick="changeQuantity(${index},-1)">
+                            -
+                        </button>
+
+                        <span>
+                            ${item.quantity}
+                        </span>
+
+                        <button
+                            onclick="changeQuantity(${index},1)">
+                            +
+                        </button>
+
+                    </div>
+
+
+                    <strong>
+                        ₹${itemTotal}
+                    </strong>
+
+
+                    <button
+                        class="remove-btn"
+                        onclick="removeItem(${index})">
+                        Remove
+                    </button>
+
+                </div>
+
+            `;
+
+        });
+
+
+        totalDiv.innerHTML =
+            "Total: ₹" + total;
+
+    }
+
+
+    /* =========================
+       CHANGE QUANTITY
+    ========================= */
+
+    function changeQuantity(index, change) {
+
+        cart[index].quantity += change;
+
+
+        if (cart[index].quantity <= 0) {
+
+            cart.splice(index, 1);
+
+        }
+
+
+        saveCart();
+
+        displayCart();
+
+    }
+
+
+    /* =========================
+       REMOVE ITEM
+    ========================= */
+
+    function removeItem(index) {
+
+        cart.splice(index, 1);
+
+        saveCart();
+
+        displayCart();
+
+    }
+
+
+    /* =========================
+       CLEAR CART
+    ========================= */
+
+    function clearCart() {
+
+        cart = [];
+
+        saveCart();
+
+        displayCart();
+
+    }
+
+
+    /* =========================
+       SAVE CART
+    ========================= */
+
+    function saveCart() {
+
+        localStorage.setItem(
+            "foodCart",
+            JSON.stringify(cart)
+        );
+
+    }
+
+
+    /* =========================
+       SEARCH FOOD
+    ========================= */
+
+    function searchFood() {
+
+        let search =
+            document.getElementById("search")
+                .value
+                .toLowerCase();
+
+
+        let foods =
+            document.querySelectorAll(".food-card");
+
+
+        foods.forEach(food => {
+
+            let name =
+                food.dataset.name
+                    .toLowerCase();
+
+
+            if (name.includes(search)) {
+
+                food.style.display =
+                    "block";
+
+            } else {
+
+                food.style.display =
+                    "none";
+
+            }
+
+        });
+
+    }
+
+
+    /* =========================
+       PLACE ORDER
+    ========================= */
+
+    function placeOrder(event) {
+
+        event.preventDefault();
+
+
+        if (!currentUser) {
+
+            alert(
+                "Please login before placing an order."
+            );
+
+            openLogin();
+
+            return;
+
+        }
+
+
+        if (cart.length === 0) {
+
+            alert(
+                "Please add food items to your cart."
+            );
+
+            return;
+
+        }
+
+
+        let name =
+            document.getElementById("customerName")
+                .value;
+
+        let payment =
+            document.getElementById("payment")
+                .value;
+
+
+        let total = 0;
+
+
+        cart.forEach(item => {
+
+            total +=
+                item.price * item.quantity;
+
+        });
+
+
+        document.getElementById("message")
+            .innerHTML = `
+
+                <div style="
+                    background:#e8f5e9;
+                    padding:25px;
+                    border-radius:10px;
+                ">
+
+                    ✅ <strong>
+                        Order Placed Successfully!
+                    </strong>
+
+                    <br><br>
+
+                    Thank you,
+                    <strong>${name}</strong>!
+
+                    <br>
+
+                    Order Amount:
+                    <strong>₹${total}</strong>
+
+                    <br>
+
+                    Payment:
+                    <strong>${payment}</strong>
+
+                    <br><br>
+
+                    🚚 Your food will be
+                    delivered soon!
+
+                </div>
+
+            `;
+
+
+        cart = [];
+
+        saveCart();
+
+        displayCart();
+
+        document.getElementById("orderForm")
+            .reset();
+
+    }
+
+
+    /* =========================
+       GO TO MENU
+    ========================= */
+
+    function goToMenu() {
+
+        document.getElementById("menu")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+
+    /* =========================
+       CLOSE MODAL WHEN OUTSIDE
+    ========================= */
+
+    window.onclick = function(event) {
+
+        let modal =
+            document.getElementById("loginModal");
+
+
+        if (event.target === modal) {
+
+            closeLogin();
+
+        }
+
+    };
+
+
+    /* =========================
+       LOAD DATA
+    ========================= */
+
+    window.onload = function() {
+
+        let savedCart =
+            localStorage.getItem("foodCart");
+
+
+        if (savedCart) {
+
+            cart =
+                JSON.parse(savedCart);
+
+        }
+
+
+        updateLoginStatus();
+
+        displayCart();
+
+    };
+
+</script>
+
+</body>
+</html>
